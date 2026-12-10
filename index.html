@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodeCrypt Pro — Studio Mã Hóa & Bảo Vệ Mã Nguồn</title>
+  <title>CodeCrypt Pro — Studio Mã Hóa & Bảo Vệ Mã Nguồn | Lam Tran</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -102,6 +102,26 @@
       color: var(--text-secondary);
       display: block;
       margin-top: -2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .author-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e9d5ff;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
     }
 
     .status-pill {
@@ -443,6 +463,11 @@
       border-top: 1px solid var(--border-subtle);
       background: rgba(6, 9, 19, 0.6);
     }
+
+    footer strong {
+      color: #cbd5e1;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -461,9 +486,12 @@
       </div>
     </div>
 
-    <div class="status-pill">
-      <span class="status-dot"></span>
-      100% Xử lý Offline trên trình duyệt
+    <div class="header-right">
+      <div class="author-badge">✦ Made by Lam Tran</div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        100% Xử lý Offline trên trình duyệt
+      </div>
     </div>
   </header>
 
@@ -560,7 +588,7 @@
   <div id="toast" class="toast"></div>
 
   <footer>
-    CodeCrypt Pro Studio • Bảo mật mã nguồn an toàn ngay trên trình duyệt
+    CodeCrypt Pro Studio • Crafted by <strong>Lam Tran</strong> — Bảo mật mã nguồn an toàn ngay trên trình duyệt
   </footer>
 
   <script>
@@ -780,7 +808,7 @@
     });
 
     document.getElementById('btnSample').addEventListener('click', () => {
-      inputCode.value = `function thongBao(user) {\n  const msg = "Xin chào " + user + ", hệ thống đã sẵn sàng!";\n  console.log(msg);\n}\n\nthongBao("Admin");`;
+      inputCode.value = `function thongBao(user) {\n  const msg = "Xin chào " + user + ", hệ thống đã sẵn sàng!";\n  console.log(msg);\n}\n\nthongBao("Lam Tran");`;
       updateStats();
     });
 
