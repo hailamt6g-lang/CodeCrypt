@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CodeCrypt Pro — Studio Mã Hóa & Bảo Vệ Mã Nguồn | Lam Tran</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --bg-base: #060913;
@@ -93,6 +96,7 @@
 
     .brand-title span {
       background: var(--gradient-primary);
+      background-clip: text;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -147,8 +151,17 @@
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
     }
 
     /* Main Container */
@@ -203,7 +216,8 @@
       color: var(--text-secondary);
     }
 
-    select, input[type="password"] {
+    select,
+    input[type="password"] {
       background: rgba(9, 13, 22, 0.9);
       color: var(--text-primary);
       border: 1px solid var(--border-subtle);
@@ -215,11 +229,13 @@
       transition: all 0.2s ease;
     }
 
-    select:hover, input[type="password"]:hover {
+    select:hover,
+    input[type="password"]:hover {
       border-color: rgba(148, 163, 184, 0.35);
     }
 
-    select:focus, input[type="password"]:focus {
+    select:focus,
+    input[type="password"]:focus {
       border-color: var(--accent-cyan);
       box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
     }
@@ -296,7 +312,9 @@
       .workspace {
         grid-template-columns: 1fr;
       }
-      main, header {
+
+      main,
+      header {
         padding: 16px;
       }
     }
@@ -345,9 +363,17 @@
       border-radius: 50%;
     }
 
-    .dot-red { background: #ef4444; }
-    .dot-yellow { background: #f59e0b; }
-    .dot-green { background: #10b981; }
+    .dot-red {
+      background: #ef4444;
+    }
+
+    .dot-yellow {
+      background: #f59e0b;
+    }
+
+    .dot-green {
+      background: #10b981;
+    }
 
     .panel-label {
       font-size: 0.82rem;
@@ -470,12 +496,14 @@
     }
   </style>
 </head>
+
 <body>
 
   <header>
     <div class="brand">
       <div class="brand-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
           <polyline points="16 18 22 12 16 6"></polyline>
           <polyline points="8 6 2 12 8 18"></polyline>
         </svg>
@@ -520,11 +548,17 @@
 
       <div class="action-buttons">
         <button class="btn-encrypt" id="btnEncrypt">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
           Mã hóa ngay
         </button>
         <button class="btn-decrypt" id="btnDecrypt">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+          </svg>
           Giải mã
         </button>
         <button id="btnSwap" title="Chuyển kết quả sang ô nhập liệu">
@@ -553,7 +587,8 @@
             <button class="btn-mini" id="btnClear">🗑️ Xóa</button>
           </div>
         </div>
-        <textarea id="inputCode" spellcheck="false" placeholder="// Dán đoạn mã nguồn JavaScript hoặc văn bản của bạn vào đây..."></textarea>
+        <textarea id="inputCode" spellcheck="false"
+          placeholder="// Dán đoạn mã nguồn JavaScript hoặc văn bản của bạn vào đây..."></textarea>
         <div class="panel-bottom">
           <span id="inputStats">0 chars • 0 lines</span>
           <span>UTF-8 Ready</span>
@@ -576,7 +611,8 @@
             <button class="btn-mini" id="btnDownload">💾 Tải file</button>
           </div>
         </div>
-        <textarea id="outputCode" readonly spellcheck="false" placeholder="// Kết quả sau khi mã hóa sẽ xuất hiện tại đây..."></textarea>
+        <textarea id="outputCode" readonly spellcheck="false"
+          placeholder="// Kết quả sau khi mã hóa sẽ xuất hiện tại đây..."></textarea>
         <div class="panel-bottom">
           <span id="outputStats">0 chars • 0 lines</span>
           <span class="algo-tag" id="currentAlgoLabel">JS Obfuscate</span>
@@ -819,4 +855,5 @@
     });
   </script>
 </body>
+
 </html>
