@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeCrypt Pro — Studio Mã Hóa & Bảo Vệ Mã Nguồn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #060913;
+      --bg-surface: rgba(15, 23, 42, 0.72);
+      --bg-editor: #090d16;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(56, 189, 248, 0.45);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-cyan: #06b6d4;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --gradient-primary: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%);
+      --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(6, 182, 212, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(139, 92, 246, 0.14) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 9, 19, 0.78);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .brand-title span {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      display: block;
+      margin-top: -2px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 8px #22d3ee;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1460px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Glass Control Card */
+    .control-panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .control-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-end;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 260px;
+    }
+
+    .field-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-secondary);
+    }
+
+    select, input[type="password"] {
+      background: rgba(9, 13, 22, 0.9);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    select:hover, input[type="password"]:hover {
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    select:focus, input[type="password"]:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+    }
+
+    /* Buttons */
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 18px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(30, 41, 59, 0.75);
+      color: var(--text-primary);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    button:hover {
+      background: rgba(51, 65, 85, 0.85);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .btn-encrypt {
+      background: var(--gradient-primary);
+      border: none;
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(59, 130, 246, 0.35);
+    }
+
+    .btn-encrypt:hover {
+      background: var(--gradient-primary);
+      filter: brightness(1.08);
+      box-shadow: 0 6px 24px rgba(6, 182, 212, 0.48);
+    }
+
+    .btn-decrypt {
+      background: var(--gradient-success);
+      border: none;
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-decrypt:hover {
+      background: var(--gradient-success);
+      filter: brightness(1.08);
+      box-shadow: 0 6px 22px rgba(16, 185, 129, 0.42);
+    }
+
+    /* Workspace Split Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+      min-height: 500px;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      main, header {
+        padding: 16px;
+      }
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.25s ease;
+    }
+
+    .panel-card:focus-within {
+      border-color: var(--border-glow);
+    }
+
+    .panel-top {
+      padding: 12px 16px;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .window-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .panel-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-left: 4px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+      background: rgba(30, 41, 59, 0.7);
+    }
+
+    textarea {
+      flex: 1;
+      width: 100%;
+      min-height: 410px;
+      background: var(--bg-editor);
+      color: #7dd3fc;
+      border: none;
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.65;
+      resize: vertical;
+      outline: none;
+      scrollbar-width: thin;
+      scrollbar-color: #334155 transparent;
+    }
+
+    textarea::placeholder {
+      color: #475569;
+    }
+
+    #outputCode {
+      color: #34d399;
+    }
+
+    .panel-bottom {
+      padding: 9px 16px;
+      background: rgba(9, 13, 22, 0.92);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+
+    .algo-tag {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    /* Floating Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 13px 20px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-info {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(6, 182, 212, 0.5);
+      color: #67e8f9;
+    }
+
+    .toast-error {
+      background: rgba(30, 10, 18, 0.94);
+      border: 1px solid rgba(244, 63, 94, 0.55);
+      color: #fda4af;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.8rem;
+      color: #64748b;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(6, 9, 19, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Code<span>Crypt</span> Pro</div>
+        <span class="brand-sub">Công cụ làm rối & bảo vệ mã nguồn trực quan</span>
+      </div>
+    </div>
+
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      100% Xử lý Offline trên trình duyệt
+    </div>
+  </header>
+
+  <main>
+    <!-- Bảng điều khiển -->
+    <section class="control-panel">
+      <div class="control-inputs">
+        <div class="field-group">
+          <label for="methodSelect">Thuật toán mã hóa</label>
+          <select id="methodSelect">
+            <option value="js-eval">JS Obfuscate — Wrapper Eval + Base64 (Khuyên dùng cho Console)</option>
+            <option value="js-charcode">JS Obfuscate — String.fromCharCode</option>
+            <option value="js-unicode">JS Escape — Chuỗi Unicode (\uXXXX)</option>
+            <option value="base64">Base64 Standard (Hỗ trợ UTF-8)</option>
+            <option value="hex">Hexadecimal (Hệ thập lục phân)</option>
+            <option value="url">URL Component Encode</option>
+            <option value="aes">AES-GCM 256-Bit (Khóa mật khẩu)</option>
+          </select>
+        </div>
+
+        <div class="field-group hidden" id="passwordField">
+          <label for="secretKey">Mật khẩu bảo vệ (Secret Key)</label>
+          <input type="password" id="secretKey" placeholder="Nhập mật khẩu mã hóa..." />
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn-encrypt" id="btnEncrypt">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Mã hóa ngay
+        </button>
+        <button class="btn-decrypt" id="btnDecrypt">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+          Giải mã
+        </button>
+        <button id="btnSwap" title="Chuyển kết quả sang ô nhập liệu">
+          ⇄ Đảo chiều
+        </button>
+      </div>
+    </section>
+
+    <!-- Hai khung soạn thảo -->
+    <section class="workspace">
+      <!-- Khung Input -->
+      <div class="panel-card">
+        <div class="panel-top">
+          <div class="window-controls">
+            <div class="dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span class="panel-label">Source Input</span>
+          </div>
+          <div class="toolbar">
+            <input type="file" id="fileInput" class="hidden" />
+            <button class="btn-mini" id="btnUpload">📂 Mở file</button>
+            <button class="btn-mini" id="btnSample">✨ Mẫu</button>
+            <button class="btn-mini" id="btnClear">🗑️ Xóa</button>
+          </div>
+        </div>
+        <textarea id="inputCode" spellcheck="false" placeholder="// Dán đoạn mã nguồn JavaScript hoặc văn bản của bạn vào đây..."></textarea>
+        <div class="panel-bottom">
+          <span id="inputStats">0 chars • 0 lines</span>
+          <span>UTF-8 Ready</span>
+        </div>
+      </div>
+
+      <!-- Khung Output -->
+      <div class="panel-card">
+        <div class="panel-top">
+          <div class="window-controls">
+            <div class="dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span class="panel-label">Encrypted Output</span>
+          </div>
+          <div class="toolbar">
+            <button class="btn-mini" id="btnCopy">📋 Sao chép</button>
+            <button class="btn-mini" id="btnDownload">💾 Tải file</button>
+          </div>
+        </div>
+        <textarea id="outputCode" readonly spellcheck="false" placeholder="// Kết quả sau khi mã hóa sẽ xuất hiện tại đây..."></textarea>
+        <div class="panel-bottom">
+          <span id="outputStats">0 chars • 0 lines</span>
+          <span class="algo-tag" id="currentAlgoLabel">JS Obfuscate</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <footer>
+    CodeCrypt Pro Studio • Bảo mật mã nguồn an toàn ngay trên trình duyệt
+  </footer>
+
+  <script>
+    const methodSelect = document.getElementById('methodSelect');
+    const passwordField = document.getElementById('passwordField');
+    const secretKeyInput = document.getElementById('secretKey');
+    const inputCode = document.getElementById('inputCode');
+    const outputCode = document.getElementById('outputCode');
+    const toastEl = document.getElementById('toast');
+    const inputStats = document.getElementById('inputStats');
+    const outputStats = document.getElementById('outputStats');
+    const currentAlgoLabel = document.getElementById('currentAlgoLabel');
+    const fileInput = document.getElementById('fileInput');
+
+    let toastTimer;
+    function showToast(msg, type = 'info') {
+      clearTimeout(toastTimer);
+      toastEl.textContent = (type === 'error' ? '⚠️ ' : '✅ ') + msg;
+      toastEl.className = `toast show ${type === 'error' ? 'toast-error' : 'toast-info'}`;
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 3800);
+    }
+
+    function updateStats() {
+      const inVal = inputCode.value;
+      const outVal = outputCode.value;
+      inputStats.textContent = `${inVal.length.toLocaleString()} chars • ${inVal ? inVal.split('\n').length : 0} lines`;
+      outputStats.textContent = `${outVal.length.toLocaleString()} chars • ${outVal ? outVal.split('\n').length : 0} lines`;
+    }
+
+    inputCode.addEventListener('input', updateStats);
+
+    methodSelect.addEventListener('change', () => {
+      const val = methodSelect.value;
+      currentAlgoLabel.textContent = methodSelect.options[methodSelect.selectedIndex].text.split('—')[0].trim();
+      passwordField.classList.toggle('hidden', val !== 'aes');
+    });
+
+    // UTF-8 <-> Base64
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.trim());
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    // Hex
+    function strToHex(str) {
+      const bytes = new TextEncoder().encode(str);
+      return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function hexToStr(hex) {
+      const clean = hex.replace(/\s+/g, '');
+      if (clean.length % 2 !== 0) throw new Error('Chuỗi Hex không hợp lệ.');
+      const bytes = new Uint8Array(clean.match(/.{1,2}/g).map(b => parseInt(b, 16)));
+      return new TextDecoder().decode(bytes);
+    }
+
+    // JS Eval Wrapper (An toàn cho Console)
+    function jsEvalEncode(code) {
+      const b64 = utf8ToBase64(code);
+      return `(function(){const _0x1a="${b64}";const _0x2b=Uint8Array.from(atob(_0x1a),c=>c.charCodeAt(0));eval(new TextDecoder().decode(_0x2b));})();`;
+    }
+
+    function jsEvalDecode(wrapped) {
+      const match = wrapped.match(/_0x1a="([A-Za-z0-9+/=]+)"/);
+      if (!match) throw new Error('Không nhận diện được định dạng JS Wrapper.');
+      return base64ToUtf8(match[1]);
+    }
+
+    // JS Unicode Escape
+    function jsUnicodeEncode(str) {
+      return str.split('').map(ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0')).join('');
+    }
+
+    function jsUnicodeDecode(str) {
+      return str.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+    }
+
+    // JS CharCode
+    function jsCharCodeEncode(str) {
+      const codes = Array.from(str).map(c => c.charCodeAt(0)).join(',');
+      return `eval(String.fromCharCode(${codes}));`;
+    }
+
+    function jsCharCodeDecode(str) {
+      const match = str.match(/String\.fromCharCode\(([\d,\s]+)\)/);
+      if (!match) throw new Error('Không tìm thấy chuỗi String.fromCharCode.');
+      return String.fromCharCode(...match[1].split(',').map(n => parseInt(n.trim(), 10)));
+    }
+
+    // AES-GCM 256-bit
+    async function deriveKey(password, salt) {
+      const enc = new TextEncoder();
+      const mat = await crypto.subtle.importKey('raw', enc.encode(password), { name: 'PBKDF2' }, false, ['deriveKey']);
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+        mat,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function aesEncrypt(text, password) {
+      if (!password) throw new Error('Vui lòng nhập mật khẩu trước khi mã hóa AES.');
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(password, salt);
+      const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(text));
+      const combined = new Uint8Array(salt.length + iv.length + cipher.byteLength);
+      combined.set(salt, 0);
+      combined.set(iv, salt.length);
+      combined.set(new Uint8Array(cipher), salt.length + iv.length);
+      let bin = '';
+      combined.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    async function aesDecrypt(b64, password) {
+      if (!password) throw new Error('Vui lòng nhập mật khẩu để giải mã AES.');
+      const bin = atob(b64.trim());
+      const combined = Uint8Array.from(bin, c => c.charCodeAt(0));
+      if (combined.length < 28) throw new Error('Chuỗi mã hóa AES không hợp lệ.');
+      const key = await deriveKey(password, combined.slice(0, 16));
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: combined.slice(16, 28) }, key, combined.slice(28));
+      return new TextDecoder().decode(plain);
+    }
+
+    // Events
+    document.getElementById('btnEncrypt').addEventListener('click', async () => {
+      const code = inputCode.value;
+      if (!code.trim()) return showToast('Vui lòng dán code vào khung bên trái!', 'error');
+      try {
+        const m = methodSelect.value;
+        const map = {
+          'base64': () => utf8ToBase64(code),
+          'hex': () => strToHex(code),
+          'url': () => encodeURIComponent(code),
+          'js-eval': () => jsEvalEncode(code),
+          'js-unicode': () => jsUnicodeEncode(code),
+          'js-charcode': () => jsCharCodeEncode(code),
+          'aes': () => aesEncrypt(code, secretKeyInput.value)
+        };
+        outputCode.value = await map[m]();
+        updateStats();
+        showToast('Đã mã hóa code thành công!');
+      } catch (e) {
+        showToast(e.message, 'error');
+      }
+    });
+
+    document.getElementById('btnDecrypt').addEventListener('click', async () => {
+      const code = inputCode.value;
+      if (!code.trim()) return showToast('Vui lòng dán chuỗi cần giải mã!', 'error');
+      try {
+        const m = methodSelect.value;
+        const map = {
+          'base64': () => base64ToUtf8(code),
+          'hex': () => hexToStr(code),
+          'url': () => decodeURIComponent(code),
+          'js-eval': () => jsEvalDecode(code),
+          'js-unicode': () => jsUnicodeDecode(code),
+          'js-charcode': () => jsCharCodeDecode(code),
+          'aes': () => aesDecrypt(code, secretKeyInput.value)
+        };
+        outputCode.value = await map[m]();
+        updateStats();
+        showToast('Giải mã thành công!');
+      } catch (e) {
+        showToast('Giải mã thất bại: Sai thuật toán hoặc mật khẩu.', 'error');
+      }
+    });
+
+    document.getElementById('btnSwap').addEventListener('click', () => {
+      if (!outputCode.value) return;
+      inputCode.value = outputCode.value;
+      outputCode.value = '';
+      updateStats();
+      showToast('Đã chuyển kết quả sang khung nhập liệu.');
+    });
+
+    document.getElementById('btnCopy').addEventListener('click', () => {
+      if (!outputCode.value) return;
+      navigator.clipboard.writeText(outputCode.value);
+      showToast('Đã sao chép toàn bộ kết quả!');
+    });
+
+    document.getElementById('btnDownload').addEventListener('click', () => {
+      if (!outputCode.value) return;
+      const ext = methodSelect.value.startsWith('js-') ? 'obfuscated.js' : 'encrypted.txt';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([outputCode.value], { type: 'text/plain;charset=utf-8' }));
+      a.download = ext;
+      a.click();
+    });
+
+    document.getElementById('btnUpload').addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        inputCode.value = ev.target.result;
+        updateStats();
+        showToast(`Đã tải file "${file.name}"`);
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btnSample').addEventListener('click', () => {
+      inputCode.value = `function thongBao(user) {\n  const msg = "Xin chào " + user + ", hệ thống đã sẵn sàng!";\n  console.log(msg);\n}\n\nthongBao("Admin");`;
+      updateStats();
+    });
+
+    document.getElementById('btnClear').addEventListener('click', () => {
+      inputCode.value = '';
+      outputCode.value = '';
+      updateStats();
+    });
+  </script>
+</body>
+</html>
